@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Clicker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            transition: background-color 0.5s;
+        }
+        #click-btn {
+            font-size: 50px;
+            padding: 20px;
+            cursor: pointer;
+            border: 2px solid #333;
+            border-radius: 50%;
+            background-color: #fff;
+            transition: transform 0.1s;
+        }
+        #click-btn:active {
+            transform: scale(0.95);
+        }
+        #counter, #message {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dog Clicker Game</h1>
+    <button id="click-btn">🐶</button>
+    <div id="counter">Clicks: 0</div>
+    <div id="message"></div>
+
+    <script>
+        let clickCount = 0;
+        const clickBtn = document.getElementById('click-btn');
+        const counterDiv = document.getElementById('counter');
+        const messageDiv = document.getElementById('message');
+
+        clickBtn.addEventListener('click', () => {
+            clickCount++;
+            counterDiv.textContent = `Clicks: ${clickCount}`;
+
+            if (clickCount === 10) {
+                messageDiv.textContent = "Good start! Keep going!";
+                document.body.style.backgroundColor = "#d4edda";
+            } else if (clickCount === 25) {
+                messageDiv.textContent = "How will you take care of all those dogs?";
+                document.body.style.backgroundColor = "#c3e6cb"; 
+            } else if (clickCount === 50) {
+                messageDiv.textContent = "Your hand has to be getting tired!";
+                document.body.style.backgroundColor = "#155724"; 
+            }  else if (clickCount === 100) {
+                messageDiv.textContent = "You Win, just give up already!";
+                document.body.style.backgroundColor = "#98fb98";
+        }
+        });
+    </script>
+</html>
